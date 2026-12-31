@@ -1,0 +1,3 @@
+MicrosoftEdgeWebView2RuntimeInstallerX64.exe
+https://developer.microsoft.com/microsoft-edge/webview2/
+(Evergreen Standalone Installer, x64)
