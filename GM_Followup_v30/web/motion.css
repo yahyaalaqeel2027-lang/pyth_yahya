@@ -1,0 +1,64 @@
+/* ---------- صقل بصري وتفاعلي: ألوان السمة نفسها دون تغيير في مقاسات الجداول ---------- */
+:root{--ease:cubic-bezier(.22,1,.36,1);--fast:.14s;--lift:0 8px 24px #172b4d1f}
+button,.seg,.drow,.hit,.pal-item,summary,select,input,textarea{transition:background-color var(--fast) var(--ease),border-color var(--fast) var(--ease),color var(--fast) var(--ease),box-shadow var(--fast) var(--ease),transform var(--fast) var(--ease),filter var(--fast) var(--ease)}
+button:not(:disabled){cursor:pointer}
+button:not(:disabled):hover{filter:brightness(.98)}
+button:not(:disabled):active{transform:scale(.97)}
+button:disabled{opacity:.55;cursor:default}
+button.pri{box-shadow:0 2px 8px #172b4d1f}
+button.pri:not(:disabled):hover{filter:brightness(1.07);box-shadow:0 5px 14px #172b4d2e}
+input:hover:not(:focus):not([type=checkbox]):not([type=range]),textarea:hover:not(:focus),select:hover:not(:focus){border-color:#b9c7da}
+input:focus:not([type=checkbox]),textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #168b861f;outline:2px solid transparent}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* الشريط الجانبي: مؤشر للنافذة الحالية */
+.sidebar button{position:relative}
+.sidebar button::before{content:'';position:absolute;inset-inline-start:0;top:50%;width:3px;height:0;border-radius:3px;background:var(--gold);transform:translateY(-50%);transition:height .2s var(--ease)}
+.sidebar button.on::before{height:22px}
+.sidebar button:not(.on):hover .ico{transform:scale(1.12)}
+.sidebar .ico{transition:transform var(--fast) var(--ease)}
+.brandmark{background:linear-gradient(140deg,var(--accent),#2a3f63)}
+
+header{box-shadow:0 1px 0 var(--line),0 4px 14px #172b4d0a;z-index:5;position:relative}
+main h1{font-size:22px;display:flex;align-items:center;gap:10px}
+main h1::before{content:'';width:5px;height:22px;border-radius:5px;background:var(--accent);flex:none}
+
+/* البطاقات والمؤشرات */
+button.dash-kpi{box-shadow:var(--shadow)}
+button.dash-kpi:hover{box-shadow:var(--lift);transform:translateY(-3px)}
+.kico{transition:transform .2s var(--ease)}button.dash-kpi:hover .kico{transform:scale(1.1) rotate(-4deg)}
+.big-num{font-variant-numeric:tabular-nums}
+.htrack i{transform-origin:right}
+.hbar{border-radius:8px}.hbar:hover{background:var(--soft)}
+.dash-panel h3{border-bottom:1px solid var(--line);padding-bottom:8px}
+.drow:hover{background:var(--soft)}
+
+/* التبويبات والقوائم */
+.regtabs button{position:relative}
+.regtabs button::after{content:'';position:absolute;inset-inline:10px;bottom:0;height:3px;border-radius:3px;background:var(--accent);transform:scaleX(0);transition:transform .2s var(--ease)}
+.regtabs button:hover::after{transform:scaleX(.45)}.regtabs button.on::after{transform:scaleX(1)}
+.setmenu button:hover:not(.on){transform:translateX(-3px)}
+summary{cursor:pointer}summary:hover{color:var(--accent)}
+
+/* الحوارات واللوحة والتنبيهات */
+.viewer{backdrop-filter:blur(3px)}
+.viewbox,.palbox{box-shadow:0 24px 70px #0a14285c}
+#drawer{box-shadow:12px 0 44px #172b4d3d}
+.pal-item.on{box-shadow:inset -3px 0 0 var(--accent)}
+#toast{display:flex;gap:10px;align-items:center;border:1px solid #ffffff2e;box-shadow:var(--lift)}
+#toast::before{content:'✓';flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#ffffff2b}
+#toast.bad::before{content:'!'}
+#toast:empty{display:none}
+
+/* حالات الفراغ */
+.empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:34px 18px;border:1px dashed #c5d2e3;border-radius:14px;background:#ffffffa6;color:var(--muted);text-align:center;margin:8px}
+.empty::before{content:'';width:42px;height:34px;border:2px solid #b7c6da;border-top-width:8px;border-radius:7px}
+
+/* لا تحريك للصفوف؛ تلوين فوري فقط */
+table tbody tr:hover>td{background-color:var(--soft)}
+table.reg td{transition:none}
+
+html.nomo *,html.nomo *::before,html.nomo *::after{transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.panebody>.muted:only-child{padding:30px 18px;border:1px dashed #c5d2e3;border-radius:14px;text-align:center}
+body.loading,body.loading button{cursor:progress}
